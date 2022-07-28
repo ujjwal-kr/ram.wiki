@@ -2,7 +2,7 @@
 Official documentation for the RAM programming language. Please open an issue if you find any bugs, or want some features to be changed or added.
 
 ## Program Structure
-A program should always start with a `main:` label. Labels are like functions where you can jump anytime using `jmp` or conditional jumps (see [jump](#cmp-and-jump-statements-1) reference to learn how to use them). Each label contains a block which is executed when the label is called. Every block has a stack which stores integers and there exists some commands to manipulate the stack.
+A program should always start with a `main:` label, defining a block. Blocks are like functions where you can jump anytime using `jmp` or conditional jumps (see [jump](#cmp-and-jump-statements-1) reference to learn how to use them). Each label contains a block which is executed when the label is called. Every block has a stack which stores integers and there exists some commands to manipulate the stack.
 
 ## Variable Reference
 The language has 6 general purpose variables (as in x86/arm) and 4 dynamic variables (as in python/js). All of them are global. The data stored in them unlike the stack is preserved when a code block is switched using jump. Details about how to use them is further in the documentation.
