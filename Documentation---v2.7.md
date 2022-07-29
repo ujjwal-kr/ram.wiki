@@ -24,7 +24,7 @@ They are simply called var, and are readable and writable only in the block whic
 
 ## Contents
 
-| General Commands | Std commands | Stack commands | Hash Vars |      Operations |
+| General Commands | Std commands | Stack commands | Global Vars |      Operations |
 | ------------- | ------------- | ------------- | -------------       | ---------------------------------------------------------------------- |
 | [Comments](#comments) | [stdin](#stdin)  | [ram](#ram) | [var](#var)         | [add](#add), [sub](#sub), [div](#div), [mul]([multiply](#mul))   |
 | [Print](#print)  |  [stdfs](#stdfs)  | [vectors](#vectors) | [move](#move)  |  [split](#split)|
@@ -108,7 +108,7 @@ Prints the characters specified on the screen
 ### popall
 Empties the entire stack. Useful for `avg` implementation.
 
-## Hash Vars
+## Vars
 
 ### var (local)
 - `var <name> str >> test123` creates a variable called `name` with string type and assigns "test123" to it.
@@ -142,15 +142,15 @@ Empties the entire stack. Useful for `avg` implementation.
 
 ### move
 
-Move is used to move the value of hashvars to general purpose vars and vice versa (note its destination first).
-- `move int lx/rv = var <name>` moves the value of `name` hash variable to `lx/rv` (make sure `name` is of int type)
-- `move str string/lxstring = var <name>` moves the value of `name` hash variable to `string/lxstring` (make sure `name` is of str type)
-- `move str var <name> = string/lxstring` moves the value of `string/lxstring` to `name` hash var (make sure `name` is of str type)
-- `move int var <name> = lx/rv` moves the value of `lx/rv` to `name` hash var (make sure `name` is of int type)
-- `move vec vec str = var <name>` moves the value of `name` hash var to `vec str` (make sure `name` is a string vector)
-- `move vec vec int = var <name>` moves the value of `name` hash var to `vec int` (make sure `name` is a integer vector)
-- `move vec var <name> = vec int` moves the value of `vec int` to `name` hash var (make sure `name` is a integer vector)
-- `move vec var <name> = vec str` moves the value of `vec str` to `name` hash var (make sure `name` is a string vector)
+Move is used to move the value of vars to general purpose vars and vice versa (note its destination first).
+- `move int lx/rv = var <name>` moves the value of `name` variable to `lx/rv` (make sure `name` is of int type)
+- `move str string/lxstring = var <name>` moves the value of `name` variable to `string/lxstring` (make sure `name` is of str type)
+- `move str var <name> = string/lxstring` moves the value of `string/lxstring` to `name` var (make sure `name` is of str type)
+- `move int var <name> = lx/rv` moves the value of `lx/rv` to `name` var (make sure `name` is of int type)
+- `move vec vec str = var <name>` moves the value of `name` var to `vec str` (make sure `name` is a string vector)
+- `move vec vec int = var <name>` moves the value of `name` var to `vec int` (make sure `name` is a integer vector)
+- `move vec var <name> = vec int` moves the value of `vec int` to `name` var (make sure `name` is a integer vector)
+- `move vec var <name> = vec str` moves the value of `vec str` to `name` var (make sure `name` is a string vector)
 
 ## Operation Commands
 
