@@ -5,7 +5,7 @@ Official documentation for the RAM programming language. Please open an issue if
 A program should always start with a `main:` label, defining a block. Blocks are like functions where you can jump anytime using `jmp` or conditional jumps (see [jump](#cmp-and-jump-statements-1) reference to learn how to use them). Each label contains a block which is executed when the label is called. Every block has a stack which stores integers and there exists some commands to manipulate the stack.
 
 ## Variable Reference
-The language has 6 general purpose variables (as in x86/arm) and 4 dynamic variables (as in python/js). All of them are global. The data stored in them unlike the stack is preserved when a code block is switched using jump. Details about how to use them is further in the documentation.
+The language has 6 general purpose variables (as in x86/arm), 4 global and 4 local dynamic named variables. Global variable's data can be changed and read from within other blocks.
 
 ### General purpose vars
 - `lx` and `rv` store floating point integers.
@@ -14,10 +14,13 @@ The language has 6 general purpose variables (as in x86/arm) and 4 dynamic varia
 
 NOTE: These variables can be read from any block but cannot be modified without jumping back to the block in which the user wishes to modify the value of the variable.
 
-### Dynamic vars
-These variables are called hash_vars as they are implemented using a hashmap. There can be unlimited number of these named variables, restricted to types like string, integer, integer vector and string vector. You can move values from these vars to general purpose vars for further operations.
+### Dynamic Global vars
+These variables are called global_var. There can be unlimited number of these named variables, restricted to types like string, integer, integer vector and string vector. You can move values from these vars to general purpose vars for further operations.
 
 NOTE: These variables are truly global. They can change from a block without calling any jump statements.
+
+### Dynamic Local Vars
+They are simply called var, and are readable and writable only in the block which declares them. But they can also be passed to other blocks/functions as parameters.
 
 ## Contents
 
@@ -75,8 +78,8 @@ Prints the characters specified on the screen
 - `ram lx/rv` adds the variable value to the stack for further calculations
 - `ram lx/rv prev` assigns the last stack value to the specified variable.
 - `ram string >> <strings>` assigns value to the strings global variable.
-- `ram var <name>` adds the int hashvar value to the stack.
-- `ram var <name> prev` assigns the last stack value to the specified hash int variable.
+- `ram var <name>` adds the int global_var value to the stack.
+- `ram var <name> prev` assigns the last stack value to the specified global int variable.
 
 ### vectors
 - `ram vec int >> [1,2,3,4,ints...]` creates a vector and assigns it to the global `vec int` variable.
@@ -107,7 +110,7 @@ Empties the entire stack. Useful for `avg` implementation.
 
 ## Hash Vars
 
-### var
+### var (local)
 - `var <name> str >> test123` creates a variable called `name` with string type and assigns "test123" to it.
 - `var <name> int >> 75` creates a variable called `name` with integer type and assigns 75 to it.
 - `var <name_vec> int vec >> [10, 13, 12]` creates a variable called `name_vec` with vec integer type and assigns [10, 13, 12] to it.
@@ -121,6 +124,21 @@ Empties the entire stack. Useful for `avg` implementation.
 
 - `var <name_vec> str vec len` -> pushes the length of str `<name_vec>` into the stack.
 - `var <name_vec> int vec len` -> pushes the length of int `<name_vec>` into the stack.
+
+### global_var (global)
+- `global_var <name> str >> test123` creates a variable called `name` with string type and assigns "test123" to it.
+- `global_var <name> int >> 75` creates a variable called `name` with integer type and assigns 75 to it.
+- `global_var <name_vec> int vec >> [10, 13, 12]` creates a variable called `name_vec` with vec integer type and assigns [10, 13, 12] to it.
+- `global_var <name_vec> str vec >> [one,two]` creates a variable called `name_vec` with vec integer type and assigns [one,two] to it.
+
+- `global_var <name_vec> str vec push >> string/lxstring/var <name>` pushes string/lxstring/`<name>` into the `<name_vec>` variable.
+- `global_var <name_vec> int vec push >> lx/rv/var <name>` pushes lx/rv/`<name>` into the `<name_vec>` variable.
+
+- `global_var <name_vec> int vec lx/rv/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
+- `global_var <name_vec> str vec string/lxstring/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
+
+- `global_var <name_vec> str vec len` -> pushes the length of str `<name_vec>` into the stack.
+- `global_var <name_vec> int vec len` -> pushes the length of int `<name_vec>` into the stack.
 
 ### move
 
