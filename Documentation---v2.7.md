@@ -26,7 +26,7 @@ They are simply called var, and are readable and writable only in the block whic
 
 | General Commands | Std commands | Stack commands | Vars |      Operations |
 | ------------- | ------------- | ------------- | -------------       | ---------------------------------------------------------------------- |
-| [Comments](#comments) | [stdin](#stdin)  | [ram](#ram) | [var](#vars)         | [add](#add), [sub](#sub), [div](#div), [mul]([multiply](#mul))   |
+| [Comments](#comments) | [stdin](#stdin)  | [ram](#ram) | [vars](#vars)         | [add](#add), [sub](#sub), [div](#div), [mul]([multiply](#mul))   |
 | [Print](#print)  |  [stdfs](#stdfs)  | [vectors](#vectors) | [move](#move)  |  [split](#split)|
 | [printc](#printc--characters)| [random](#rand--num1num2) | [str](#str) |    |  [str](#str)  |
 | [halt](#halt) |                 |  [pop](#pop)        |                 |   [sqr](#sqr), [sqrt](#sqrt)  |
