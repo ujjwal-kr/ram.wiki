@@ -44,10 +44,15 @@ They are simply called var, and are readable and writable only in the block whic
 - `print lx/rv` prints the value of `lx/rv` variables on the screen.
 - `print string/lxstring` prints the value of `string/lxstring` variables on the screen.
 - `print vec str/vec int` prints the value of `vec str/vec int` variables on the screen.
-- `print var <hash_str_var> str` prints the value of `hash_str_var` variable on the screen.
-- `print var <hash_int_var> int` prints the value of `hash_int_var` variable on the screen.
-- `print var <hash_str_vec_var> str vec` prints the value of `hash_str_vec_var` variable on the screen.
-- `print var <hash_int_vec_var> int vec` prints the value of `hash_int_vec_var` variable on the screen.
+- `print global_var <var> str` prints the value of `str_var` variable on the screen.
+- `print global_var <var> int` prints the value of `int_var` variable on the screen.
+- `print global_var <var> str vec` prints the value of `str_vec_var` variable on the screen.
+- `print global_var <var> int vec` prints the value of `int_vec_var` variable on the screen.
+
+- `print var <var> str` prints the value of `str_var` variable on the screen.
+- `print var <var> int` prints the value of `int_var` variable on the screen.
+- `print var <var> str vec` prints the value of `str_vec_var` variable on the screen.
+- `print var <var> int vec` prints the value of `int_vec_var` variable on the screen.
 
 ### printc >> characters
 Prints the characters specified on the screen
