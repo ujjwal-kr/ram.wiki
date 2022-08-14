@@ -34,6 +34,7 @@ They are simply called var, and are readable and writable only in the block whic
 |               |                 |                     |                 |    [round](#round)   |
 
 ### **[cmp and jump statements](#cmp-and-jump-statements-1)**
+### **[Importing](#imports)**
 
 ## General Commands
 ### comments
@@ -230,6 +231,25 @@ main:
 - `jgr <label:>` - jumps to the label if the prev cmp statement is 1 (greater)
 
 - `jsm <label:>` - jumps to the label if the prev cmp statement is -1 (smaller)
+
+### Imports
+
+Imports are restricted only to the main file. You can import as many files you want using `include <filepath>` and then you shall be able to call all the codeblocks associated with the file.
+
+```as
+// main.ram
+
+include "ok.ram"
+main:
+    printc >> hello from main
+    jmp test:
+```
+
+```as
+// ok.ram
+test:
+    printc >> hello from ok.ram
+```
 
 ### Example Coin Flip
 
