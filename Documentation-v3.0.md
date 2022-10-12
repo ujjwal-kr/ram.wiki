@@ -5,17 +5,19 @@ Official documentation for the RAM programming language. Please open an issue if
 A program should always start with a `main:` label, defining a block. Blocks are like functions where you can jump anytime using `jmp` or conditional jumps (see [jump](#cmp-and-jump-statements-1) reference to learn how to use them). Each label contains a block which is executed when the label is called. The program has a stack which stores integers and there exists some commands to manipulate it.
 
 ## Variable Reference
-The language has 6 general purpose variables (as in x86/arm), 4 global and 4 local dynamic named variables. Global variable's data can be changed and read from within other blocks.
+The language has 4 general purpose variables or registers (as in x86/arm). And rest of all are dynamic user defined variables of certain types.
+
+NOTE: The registers are local to a function, they cannot be modified independently unless you perform a jump to another function. On the other hand, user defined variables are globally mutable, they can be modified independently. 
 
 ### General purpose vars
-- `lx` and `rv` store floating point integers.
-- `string` and `lxstring` to store strings.
-- `vec int` and `vec str` to store integer and string vectors.
-
-NOTE: These variables can be read from any block but cannot be modified without jumping back to the block in which the user wishes to modify the value of the variable.
+- `lx` and `rv` store i32 integers.
+- `string` and `lxstring` stores strings.
 
 ### Dynamic Global vars
-These variables are called global_var. There can be unlimited number of these named variables, restricted to types like string, integer, integer vector and string vector. You can move values from these vars to general purpose vars for further operations.
+They exist in the form of following types-
+* :int (i32 integer)
+* :string (string literal)
+* :vec :string/:int (vector of )
 
 NOTE: These variables are truly global. They can change from a block without calling any jump statements.
 
