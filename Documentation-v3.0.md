@@ -54,10 +54,9 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 ### ram
 
 The ram command is used to assign variables and store a i32 on the stack.
-
 You can push an i32 on the stack using `ram <number>`
-For variables:
 
+For variables:
 `ram <var_name> :<type_of_var> = <value_of_var>`
 ```
 - ram test :int = 10
