@@ -17,48 +17,24 @@ NOTE: The registers are local to a function, they cannot be modified independent
 They exist in the form of following types-
 * :int (i32 integer)
 * :string (string literal)
-* :vec :string/:int (vector of )
+* :vec :string/:int (vector of string or ints)
+* todo: u32, i64, u64, i128, u128.
+* structs?
+* multi dimensional vectors?
 
 NOTE: These variables are truly global. They can change from a block without calling any jump statements.
 
-### Dynamic Local Vars
-They are simply called var, and are readable and writable only in the block which declares them. But they can also be passed to other blocks/functions as parameters.
-
 ## Contents
 
-| General Commands | Std commands | Stack commands | Vars |      Operations |
-| ------------- | ------------- | ------------- | -------------       | ---------------------------------------------------------------------- |
-| [Comments](#comments) | [stdin](#stdin)  | [ram](#ram) | [vars](#vars)         | [add](#add), [sub](#sub), [div](#div), [mul]([multiply](#mul))   |
-| [Print](#print)  |  [stdfs](#stdfs)  | [vectors](#vectors) | [move](#move)  |  [split](#split)|
-| [printc](#printc--characters)| [random](#rand--num1num2) | [str](#str) |    |  [str](#str)  |
-| [halt](#halt) |                 |  [pop](#pop)        |                 |   [sqr](#sqr), [sqrt](#sqrt)  |
-|               |                 |  [popall](#popall)  |                 |   [average](#avg)     |
-|               |                 |                     |                 |    [round](#round)   |
-
-### **[cmp and jump statements](#cmp-and-jump-statements-1)**
-### **[Importing](#imports)**
+todo: make a contents table using https://www.tablesgenerator.com/markdown_tables
 
 ## General Commands
 ### comments
 `// this is a one line comment`
 
 ### print
-- `print` prints the last number on the screen present in the stack.
-- `print lx/rv` prints the value of `lx/rv` variables on the screen.
-- `print string/lxstring` prints the value of `string/lxstring` variables on the screen.
-- `print vec str/vec int` prints the value of `vec str/vec int` variables on the screen.
-- `print global_var <var> str` prints the value of `str_var` variable on the screen.
-- `print global_var <var> int` prints the value of `int_var` variable on the screen.
-- `print global_var <var> str vec` prints the value of `str_vec_var` variable on the screen.
-- `print global_var <var> int vec` prints the value of `int_vec_var` variable on the screen.
-
-- `print var <var> str` prints the value of `str_var` variable on the screen.
-- `print var <var> int` prints the value of `int_var` variable on the screen.
-- `print var <var> str vec` prints the value of `str_vec_var` variable on the screen.
-- `print var <var> int vec` prints the value of `int_vec_var` variable on the screen.
-
-### printc >> characters
-Prints the characters specified on the screen
+- print hello world
+- print var <var-name> [can be a register]
 
 ### halt
 `halt` stops the program
@@ -66,30 +42,22 @@ Prints the characters specified on the screen
 ## std commands
 
 ### stdin
-`stdin lx/rv/string` sets the value of the standard input provided in the next line to the specified variable.
 
 ### stdfs
-- `stdfs open >> ./path/to/file` opens the file and stores the contents as strings in the  `string` variable.
-- `stdfs open string/lxstring` opens the file from string/lxstring and stores the contents as strings in the  `string` variable.
 
-### rand >> num1,num2
-`rand >> num1,num2/lx,rv/rv,lx` generates a random decimal between num1 and num2 (including both) and pushes it to stack. May `round` be used after this statement to round it to an integer.
+### rand
 
 ### parse
-`parse int lx/rv string/lxstring` parses string/lxstring and stores in lx/rv.
 
 ## stack based commands
 
 ### ram
-- `ram <number>` adds the number to the stack.
-- `ram lx/rv <number>` assigns the number to the variable
-- `ram lx/rv` adds the variable value to the stack for further calculations
-- `ram lx/rv prev` assigns the last stack value to the specified variable.
-- `ram string >> <strings>` assigns value to the strings global variable.
-- `ram global_var <name>` adds the int global_var value to the stack.
-- `ram global_var <name> prev` assigns the last stack value to the specified global int variable.
-- `ram var <name>` adds the int var value to the stack.
-- `ram var <name> prev` assigns the last stack value to the specified var int variable.
+- ram <var_name> :<type> = <value>
+
+- ram test :int = 10
+- ram test :string = hello
+- ram test :vec :int = [1, 2, 4]
+- ram test :vec :string = [hello, world]
 
 ### vectors
 - `ram vec int >> [1,2,3,4,ints...]` creates a vector and assigns it to the global `vec int` variable.
