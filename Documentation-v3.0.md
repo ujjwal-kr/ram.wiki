@@ -52,13 +52,19 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 ## stack based commands
 
 ### ram
-- ram <var_name> :<type> = <value>
 
+The ram command is used to assign variables and store a i32 on the stack.
+
+You can push an i32 on the stack using `ram <number>`
+For variables:
+
+`ram <var_name> :<type_of_var> = <value_of_var>`
+```
 - ram test :int = 10
 - ram test :string = hello
 - ram test :vec :int = [1, 2, 4]
 - ram test :vec :string = [hello, world]
-
+```
 ### vectors
 - `ram vec int >> [1,2,3,4,ints...]` creates a vector and assigns it to the global `vec int` variable.
 - `ram vec str >> [1,2,3,4,strs...]` creates a vector and assigns it to the global `vec str` variable.
