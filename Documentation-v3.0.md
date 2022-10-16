@@ -142,7 +142,18 @@ main:
     // this will print -1 as 10 < 20
 ```
 
-- cmp can also be used to compare two variables or registers.
+- cmp can also be used to compare two variables or registers: 
+
+```as
+main:
+  ram x :int = 100
+  ram y :int = 200
+  cmp x y
+  print
+  // prints -1
+  cmp print y x
+  // prints 1
+```
 
 
 - `jne <label:>` - jumps to the label if the previous cmp statement is not 0 (not equal)
