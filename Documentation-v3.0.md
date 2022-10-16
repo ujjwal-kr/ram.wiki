@@ -56,6 +56,12 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 The ram command is used to assign variables and store a i32 on the stack.
 You can push an i32 on the stack using `ram <number>`
 
+For registers:
+```
+ram lx/rv 10
+ram string/lxstring hello world
+``` 
+
 For variables:
 `ram <var_name> :<type_of_var> = <value_of_var>`
 ```
@@ -135,6 +141,9 @@ main:
     print
     // this will print -1 as 10 < 20
 ```
+
+- cmp can also be used to compare two variables or registers.
+
 
 - `jne <label:>` - jumps to the label if the previous cmp statement is not 0 (not equal)
 
