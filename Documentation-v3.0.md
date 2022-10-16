@@ -37,7 +37,7 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 - print var <var-name> [can be a register]
 
 ### halt
-`halt` stops the program
+`halt` exits the program
 
 ## std commands
 
