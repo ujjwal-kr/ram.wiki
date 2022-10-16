@@ -49,6 +49,8 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 
 ### parse
 
+### string operations
+
 ## stack based commands
 
 ### ram
@@ -71,8 +73,6 @@ For variables:
 - ram test :vec :string = [hello, world]
 ```
 ### vector operations
-
-### string operations
 
 ### pop
 - `pop` Removes the last i32 from the stack
