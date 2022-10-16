@@ -162,14 +162,14 @@ Imports are restricted only to the main file. You can import as many files you w
 
 include "ok.ram"
 main:
-    printc >> hello from main
+    print hello from main
     jmp test:
 ```
 
 ```as
 // ok.ram
 test:
-    printc >> hello from ok.ram
+    print hello from ok.ram
 ```
 
 ### Example Coin Flip
