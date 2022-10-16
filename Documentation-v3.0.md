@@ -64,107 +64,44 @@ For variables:
 - ram test :vec :int = [1, 2, 4]
 - ram test :vec :string = [hello, world]
 ```
-### vectors
-- `ram vec int >> [1,2,3,4,ints...]` creates a vector and assigns it to the global `vec int` variable.
-- `ram vec str >> [1,2,3,4,strs...]` creates a vector and assigns it to the global `vec str` variable.
-- `vec str push` pushes the value of `string` to `vec str` variable.
-- `vec int push lx/rv` pushes the value of `lx/rv` to `vec int` variable.
-- `vec str >> [<index>/lx/rv]` extracts value of the index position of `vec str` and stores it in the `string` variable.
-- `vec int lx/rv >> [<index>/lx/rv]` extracts the value of the index position of `vec int` and stores it in `lx/rv` variable.
-- `vec str len` pushes the length of the `vec str` variable to the stack.
-- `vec int len` pushes the length of the `vec int` variable to the stack.
-- `vec int pop` pops the last item from the `vec int`.
-- `vec str pop` pops the last item from the `vec str`.
+### vector operations
 
-### split
-`split >> "<arg>"` splits the `string` variable into args and stores the values into the `vec str`
-
-### str
-- `str lxstring string` moves the value of the `string` variable to `lxstring`.
-- `str string lxstring` moves the value of the `lxstring` variable to `string`.
-- `str cmp` compares the variables `lxstring & strings` and pushes 0 to the stack if they are equal, and -1 if they are not.
+### string operations
 
 ### pop
-- `pop` Removes the last value from the stack
-- `pop <n>` Removes the last `n` values from the stack
+- `pop` Removes the last i32 from the stack
+- Be careful, you might not want to always use it.
 
-### popall
-Empties the entire stack. Useful for `avg` implementation.
+### reset
+Empties the entire stack.
 
-## Vars
+### copy
 
-### var (local)
-- `var <name> str >> test123` creates a variable called `name` with string type and assigns "test123" to it.
-- `var <name> int >> 75` creates a variable called `name` with integer type and assigns 75 to it.
-- `var <name_vec> int vec >> [10, 13, 12]` creates a variable called `name_vec` with vec integer type and assigns [10, 13, 12] to it.
-- `var <name_vec> str vec >> [one,two]` creates a variable called `name_vec` with vec integer type and assigns [one,two] to it.
+copy is used to copy the value of one variable/register to another variable/register.
 
-- `var <name_vec> str vec push >> string/lxstring/var <name>` pushes string/lxstring/`<name>` into the `<name_vec>` variable.
-- `var <name_vec> int vec push >> lx/rv/var <name>` pushes lx/rv/`<name>` into the `<name_vec>` variable.
-
-- `var <name_vec> int vec lx/rv/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
-- `var <name_vec> str vec string/lxstring/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
-
-- `var <name_vec> str vec len` -> pushes the length of str `<name_vec>` into the stack.
-- `var <name_vec> int vec len` -> pushes the length of int `<name_vec>` into the stack.
-
-### global_var (global)
-- `global_var <name> str >> test123` creates a variable called `name` with string type and assigns "test123" to it.
-- `global_var <name> int >> 75` creates a variable called `name` with integer type and assigns 75 to it.
-- `global_var <name_vec> int vec >> [10, 13, 12]` creates a variable called `name_vec` with vec integer type and assigns [10, 13, 12] to it.
-- `global_var <name_vec> str vec >> [one,two]` creates a variable called `name_vec` with vec integer type and assigns [one,two] to it.
-
-- `global_var <name_vec> str vec push >> string/lxstring/var <name>` pushes string/lxstring/`<name>` into the `<name_vec>` variable.
-- `global_var <name_vec> int vec push >> lx/rv/var <name>` pushes lx/rv/`<name>` into the `<name_vec>` variable.
-
-- `global_var <name_vec> int vec lx/rv/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
-- `global_var <name_vec> str vec string/lxstring/var <name> >> [lx/rv/var name/<number>]` stores the [index] value of `<name_vec>` into the specified variable.
-
-- `global_var <name_vec> str vec len` -> pushes the length of str `<name_vec>` into the stack.
-- `global_var <name_vec> int vec len` -> pushes the length of int `<name_vec>` into the stack.
-
-### move
-
-Move is used to move the value of vars to general purpose vars and vice versa (note its destination first).
-- `move int lx/rv = var <name>` moves the value of `name` variable to `lx/rv` (make sure `name` is of int type)
-- `move str string/lxstring = var <name>` moves the value of `name` variable to `string/lxstring` (make sure `name` is of str type)
-- `move str var <name> = string/lxstring` moves the value of `string/lxstring` to `name` var (make sure `name` is of str type)
-- `move int var <name> = lx/rv` moves the value of `lx/rv` to `name` var (make sure `name` is of int type)
-- `move vec vec str = var <name>` moves the value of `name` var to `vec str` (make sure `name` is a string vector)
-- `move vec vec int = var <name>` moves the value of `name` var to `vec int` (make sure `name` is a integer vector)
-- `move vec var <name> = vec int` moves the value of `vec int` to `name` var (make sure `name` is a integer vector)
-- `move vec var <name> = vec str` moves the value of `vec str` to `name` var (make sure `name` is a string vector)
 
 ## Operation Commands
 
 ### add
 - adds last two numbers in the stack and pushes the result to the stack
-- `add lx rv` adds the two variables and pushes the result to the stack
 
 ### sub 
 subtracts the last number from the number added prior to it and pushes to stack
 
 ### mul
 - `mul` multiplies the last two numbers in the stack and adds the result to the stack
-- `mul rv lx` multiplies lx and rv and pushes the result to the stack.
 
 ### div
 the number added prior to the last number / last number and pushes to stack.
 
 ### sqr
 - `sqr` squares the last number in the stack and adds the result to the stack.
-- `sqr lx/rv` squares `lx/rv` and assigns the result to the variable squared.
 
 ### sqrt
 - `sqrt` squares the last number in the stack and adds the result to the stack.
-- `sqrt lx/rv` squares `lx/rv` and assigns the result to the variable squared.
-
-### avg
-Takes out the average of all the numbers present in the stack. `popall` should be used somewhere in the code to remove the vars which are redundant.
 
 ### round
 - `round` rounds the last number present in the stack to decimals and pushes it to the stack.
-- `round lx/rv` rounds the specified variable and assigns the result to the var itself.
 
 ### `cmp` and Jump statements
 The program is devided into labels and we can jump on any label to execute the code block below it.
