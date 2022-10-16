@@ -151,7 +151,8 @@ main:
   cmp x y
   print
   // prints -1
-  cmp print y x
+  cmp y x
+  print
   // prints 1
 ```
 
