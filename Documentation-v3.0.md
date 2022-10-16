@@ -51,7 +51,7 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 
 ### string operations
 
-## stack based commands
+## Variable Based Commands
 
 ### ram
 
