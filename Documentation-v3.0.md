@@ -120,12 +120,12 @@ main:
     jne not_equal:
     cmp
     je equal:
-    
+ 
  not_equal:
-    printc >> Not Equal
+    print Not Equal
     
 equal:
-    printc >> Equal
+    print Equal
 ```
 
 The `main:` label is considered compulsory at the beginning of the program.
