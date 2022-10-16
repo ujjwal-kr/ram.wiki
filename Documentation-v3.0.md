@@ -146,14 +146,14 @@ main:
 
 ```as
 main:
-  ram x :int = 100
-  ram y :int = 200
-  cmp x y
-  print
-  // prints -1
-  cmp y x
-  print
-  // prints 1
+    ram x :int = 100
+    ram y :int = 200
+    cmp x y
+    print
+    // prints -1
+    cmp y x
+    print
+    // prints 1
 ```
 
 
