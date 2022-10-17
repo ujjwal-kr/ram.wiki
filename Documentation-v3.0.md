@@ -66,7 +66,7 @@ ram string/lxstring hello world
 
 For variables:
 `ram <var_name> :<type_of_var> = <value_of_var>`
-```
+```as
 - ram test :int = 10
 - ram test :string = hello
 - ram test :vec :int = [1, 2, 4]
