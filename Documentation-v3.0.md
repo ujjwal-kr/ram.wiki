@@ -93,13 +93,15 @@ copy is used to copy the value of one variable/register to another variable/regi
 ```
 ram 10
 ram 20
-add // pushes 30 to the stack, removing the last 2 values
+add 
+// pushes 30 to the stack, removing the last 2 values
 ```
 
 ```
 var x :int = 20
 ram 10
-add x // adds x to 10 and pops 10 from the stack; pushing result on the stack
+add x 
+// adds x to 10 and pops 10 from the stack; pushing result on the stack
 ```
 
 ```
