@@ -89,7 +89,7 @@ copy is used to copy the value of one variable/register to another variable/regi
 ## Operation Commands
 
 ### add
-- adds last two numbers in the stack and pushes the result to the stack
+- adds two numbers and pushes the result to the stack
 ```
 ram 10
 ram 20
