@@ -90,6 +90,24 @@ copy is used to copy the value of one variable/register to another variable/regi
 
 ### add
 - adds last two numbers in the stack and pushes the result to the stack
+```
+ram 10
+ram 20
+add // pushes 30 to the stack, removing the last 2 values
+```
+
+```
+var x :int = 20
+ram 10
+add x // adds x to 10 and pops 10 from the stack; pushing result on the stack
+```
+
+```
+var x :int = 10
+var y :int = 20
+add x y
+// pushes 30 to the stack
+```
 
 ### sub 
 subtracts the last number from the number added prior to it and pushes to stack
