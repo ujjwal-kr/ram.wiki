@@ -83,7 +83,15 @@ Empties the entire stack.
 
 ### copy
 
-copy is used to copy the value of one variable/register to another variable/register.
+Copy is used to copy the value of one variable/register to another variable/register.
+
+```as
+ram x :int = 1
+ram y :int = 10
+copy x = y
+print var x
+// prints 10
+```
 
 
 ## Operation Commands
