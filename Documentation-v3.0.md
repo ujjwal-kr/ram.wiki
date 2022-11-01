@@ -36,21 +36,6 @@ todo: make a contents table using https://www.tablesgenerator.com/markdown_table
 - print hello world
 - print var <var-name> [can be a register]
 
-### halt
-`halt` exits the program
-
-## std commands
-
-### stdin
-
-### stdfs
-
-### rand
-
-### parse
-
-### string operations
-
 ## Variable Based Commands
 
 ### ram
@@ -87,6 +72,22 @@ ram lx prev
 print var lx
 // prints 10
 ```
+
+### halt
+`halt` exits the program
+
+## std commands
+
+### stdin
+
+### stdfs
+
+### rand
+
+### parse
+
+### string operations
+
 ### vector operations
 
 ### pop
