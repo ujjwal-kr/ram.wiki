@@ -98,21 +98,21 @@ print var x
 
 ### add
 - adds two numbers and pushes the result to the stack
-```
+```as
 ram 10
 ram 20
 add 
 // pushes 30 to the stack, removing the last 2 values
 ```
 
-```
+```as
 var x :int = 20
 ram 10
 add x 
 // adds x to 10 and pops 10 from the stack; pushing result on the stack
 ```
 
-```
+```as
 var x :int = 10
 var y :int = 20
 add x y
