@@ -72,6 +72,21 @@ For variables:
 - ram test :vec :int = [1, 2, 4]
 - ram test :vec :string = [hello, world]
 ```
+
+You can push register values to the stack by using `ram lx/rv` 
+```as
+ram lx 10
+ram lx
+```
+
+You can assign the last value on the stack using `ram lx/rv prev`
+
+```as
+ram 10
+ram lx prev
+print var lx
+// prints 10
+```
 ### vector operations
 
 ### pop
