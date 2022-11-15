@@ -78,17 +78,6 @@ print var lx
 
 ## std commands
 
-### split
-
-```as
-split lxstring > " " = var
-// splits lxstring using spaces and stores the data in a string vector named var
-```
-
-```as
-split string > "\n" = var
-// splits string using a new line and stores the data in a string vector named var
-```
 
 ### stdin
 
@@ -132,6 +121,17 @@ parse x :int
 
 ### string operations
 
+### split
+
+```as
+split lxstring > " " = var
+// splits lxstring using spaces and stores the data in a string vector named var
+```
+
+```as
+split string > "\n" = var
+// splits string using a new line and stores the data in a string vector named var
+```
 ### vector operations
 
 ### pop
