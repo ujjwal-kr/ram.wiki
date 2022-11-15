@@ -84,6 +84,17 @@ print var lx
 
 ### rand
 
+```as
+rand [1,10]
+// sets a random number between 1 to 10 excluding 10 on the stack
+
+rand lx [1,10]
+// sets the random number to lx
+
+rand lx [rv, lx]
+// generate random number between rv & lx into lx
+```
+
 ### parse
 
 Parses variables into the given type and stores them into the `string` or `lx` register.
