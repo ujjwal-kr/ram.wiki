@@ -86,6 +86,27 @@ print var lx
 
 ### parse
 
+Parses variables into the given type and stores them into the `string` or `lx` register.
+
+```as
+ram lx 5
+parse lx :str
+// now string = "5"
+```
+
+```as
+ram lxstring 10
+parse lxstring :int
+// now lx = 10
+```
+
+
+```as
+ram x :str 10
+parse x :int
+// now lx = 10
+```
+
 ### string operations
 
 ### vector operations
