@@ -132,6 +132,18 @@ split lxstring > " " = var
 split string > "\n" = var
 // splits string using a new line and stores the data in a string vector named var
 ```
+
+### concat
+
+concats two strings and stores the values (registers and vars) in the `string` register
+
+```as
+ram string = 'hello '
+ram lxstring = 'world'
+concat string lxstring
+print var string
+```
+
 ### vector operations
 
 ### pop
