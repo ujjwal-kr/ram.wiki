@@ -138,10 +138,12 @@ split string > "\n" = var
 concats two strings and stores the values (registers and vars) in the `string` register
 
 ```as
-ram string = 'hello '
-ram lxstring = 'world'
-concat string lxstring
-print var string
+main:
+    ram string = 'hello '
+    ram lxstring = 'world'
+    concat string lxstring
+    print var string
+    halt
 ```
 
 ### vector operations
