@@ -98,6 +98,14 @@ print var x
 
 
 ### stdfs
+Opens a file with the given path and store the contents as string.
+
+```as
+ram lxstring = './readme.txt'
+stdfs open lxstring = string
+print var string
+// string has the contents of the file
+```
 
 ### rand
 
