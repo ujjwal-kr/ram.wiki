@@ -95,8 +95,6 @@ stdin x
 print var x
 ```
 
-
-
 ### stdfs
 Opens a file with the given path and store the contents as string.
 
@@ -143,6 +141,13 @@ parse x :int
 // now lx = 10
 ```
 
+### pop
+- `pop` Removes the last i32 from the stack
+- Be careful, you might not want to always use it.
+
+### reset
+Empties the entire stack.
+
 ### string operations
 
 ### split
@@ -180,15 +185,6 @@ print var string
 // hello world
 ```
 
-### vector operations
-
-### pop
-- `pop` Removes the last i32 from the stack
-- Be careful, you might not want to always use it.
-
-### reset
-Empties the entire stack.
-
 ### copy
 
 Copy is used to copy the value of one variable/register to another variable/register.
@@ -201,6 +197,40 @@ print var x
 // prints 10
 ```
 
+### Vector operations
+
+### push
+
+```as
+ram lx 100
+ram x :vec :int = [1, 2]
+vec x push lx
+print var x
+// [1, 2, 100] 
+```
+
+(works for registers and vars)
+
+### return by index
+
+```as
+ram x :vec :str = ['hello', 'world']
+vec string = x[0]
+print var string
+// hello
+```
+
+### modify by index
+
+```as
+ram lx 100
+ram x :vec :int = [2, 3, 4]
+vec x[1] = lx
+print var x
+// [1, 100, 4]
+```
+
+### length
 
 ## Operation Commands
 
