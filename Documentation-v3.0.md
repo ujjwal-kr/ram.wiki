@@ -228,22 +228,55 @@ add x y
 ```
 
 ### sub 
-subtracts the last number from the number added prior to it and pushes to stack
+Works as same as add; subtracts the latest item of the stack from the previous.
+
+```as
+ram 20
+ram 5
+add 
+// pushes 15 to the stack, removing the last 2 values
+```
+
+```as
+var x :int = 10
+var y :int = 20
+sub x y
+// pushes -10 to the stack
+```
 
 ### mul
-- `mul` multiplies the last two numbers in the stack and adds the result to the stack
+multiplies two latest numbers on the stack and pushes the value back to it;
+
+```as
+ram 5
+ram 2
+mul
+// pushes 10 to the stack, removing the last 2 values
+```
+
+```as
+var x :int = 10
+var y :int = 20
+mul x y
+// pushes 200 to the stack
+```
 
 ### div
 the number added prior to the last number / last number and pushes to stack.
 
-### sqr
-- `sqr` squares the last number in the stack and adds the result to the stack.
+```as
+ram 10
+ram 5
+mul
+// pushes 2 to the stack, removing the last 2 values
+```
 
-### sqrt
-- `sqrt` squares the last number in the stack and adds the result to the stack.
-
-### round
-- `round` rounds the last number present in the stack to decimals and pushes it to the stack.
+```as
+var x :int = 25
+var y :int = 5
+div x y
+// pushes 5 to the stack
+```
 
 ### `cmp` and Jump statements
 The program is devided into labels and we can jump on any label to execute the code block below it.
