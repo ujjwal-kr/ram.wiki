@@ -146,6 +146,16 @@ main:
     halt
 ```
 
+### join
+Joins vector of strings into the given string var:
+
+```as
+ram x :vec :str = ['hello', 'world']
+join x > " " = string
+print var string
+// hello world
+```
+
 ### vector operations
 
 ### pop
