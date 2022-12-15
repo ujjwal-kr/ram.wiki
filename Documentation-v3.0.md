@@ -46,7 +46,7 @@ You can push an i32 on the stack using `ram <number>`
 For registers:
 ```
 ram lx/rv 10
-ram string/lxstring hello world
+ram string/lxstring = 'hello world'
 ``` 
 
 For variables:
@@ -231,6 +231,13 @@ print var x
 ```
 
 ### length
+
+```as
+ram :vec :str x = ['a', 'b', 'c']
+vec x len
+// pushes 3 to the stack 
+
+```
 
 ## Operation Commands
 
