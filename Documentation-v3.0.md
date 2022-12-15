@@ -80,6 +80,22 @@ print var lx
 
 
 ### stdin
+Takes in user input. Print message is optional.
+
+```as
+stdin string = "input something: "
+print var string
+```
+
+OR
+
+```as
+ram x :str = ''
+stdin x
+print var x
+```
+
+
 
 ### stdfs
 
