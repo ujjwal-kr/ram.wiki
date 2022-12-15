@@ -390,24 +390,3 @@ test:
     print hello from ok.ram
 ```
 
-### Example Coin Flip
-
-```as
-main:
-    printc >> Coin Flip
-    rand >> 0,1
-    round
-    ram 1
-    cmp
-    je heads:
-    pop
-    ram 0
-    cmp
-    je tails:
-
-heads:
-    printc >> Heads
-
-tails:
-    printc >> Tails
-```
