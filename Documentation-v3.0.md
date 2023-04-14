@@ -199,6 +199,15 @@ print var x
 
 ### Vector operations
 
+### pop
+
+```as
+ram x :vec :int = [1, 2]
+vec x pop
+print var x
+// prints [1]
+```
+
 ### push
 
 ```as
