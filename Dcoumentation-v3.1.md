@@ -76,6 +76,14 @@ print var lx
 ### halt
 `halt` exits the program
 
+### Drop
+
+Drops the value of the variable from the memory, including dependencies in case of a map. Useful in cleaning stuff, or save memory leaks in a loop.
+
+```as
+drop <var>
+```
+
 ## std commands
 
 
