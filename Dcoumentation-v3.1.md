@@ -53,9 +53,9 @@ For variables:
 `ram <var_name> :<type_of_var> = <value_of_var>`
 ```as
 - ram test :int = 10
-- ram test :string = hello
+- ram test :string = 'hello'
 - ram test :vec :int = [1, 2, 4]
-- ram test :vec :string = [hello, world]
+- ram test :vec :string = ['hello', 'world']
 ```
 
 You can push register values to the stack by using `ram lx/rv` 
@@ -129,14 +129,7 @@ parse lx :str
 ```
 
 ```as
-ram lxstring 10
-parse lxstring :int
-// now lx = 10
-```
-
-
-```as
-ram x :str 10
+ram x :str = '10'
 parse x :int
 // now lx = 10
 ```
