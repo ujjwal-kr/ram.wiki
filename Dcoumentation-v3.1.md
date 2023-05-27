@@ -249,6 +249,16 @@ vec x len
 
 ```
 
+### Shift
+
+Deletes the first item , reducing length of vector
+
+```as
+ram :vec :int x = [1, 2, 4]
+vec x shift
+// x = [2, 4]
+```
+
 ## Maps
 
 Maps are like dicts in python, or objects in JavaScript. They hold key value pairs.
@@ -266,7 +276,17 @@ main:
     dbg
 ```
 
-This does not yet work with registers so you might have to use `copy` to perform operations to it. This also supports nested maps but make sure not to go too deep as the garbage collection with nested maps are a bit meh. The code with work fine but there may be some memory leaks.
+This does not yet work with registers so you might have to use `copy` to perform operations to it. This also supports nested maps which is pretty cool. Butterflies and vectors as keys are not yet implemented due to issues in deep comparisons.
+
+## Drop
+
+Drops a variable. Use with caution.
+
+```as
+ram x :str = "helloworld"
+drop x
+// cant access x, cleared from heap
+``` 
 
 ## Operation Commands
 
